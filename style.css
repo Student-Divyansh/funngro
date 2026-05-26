@@ -1,0 +1,404 @@
+/* Color Palette Variables */
+:root {
+    --corporate-blue: #0284c7;
+    --corporate-dark: #0f172a;
+    --teen-neon: #ccff00;
+    --teen-dark: #000000;
+    --white: #ffffff;
+    --gray-light: #f8fafc;
+    --border-line: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    overflow-x: hidden;
+}
+
+/* Navbar Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #000;
+}
+
+.logo span { color: var(--corporate-blue); }
+
+.nav-links a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 25px;
+    transition: 0.2s;
+}
+
+.nav-comp { color: var(--corporate-blue); }
+.nav-teen { color: #475569; }
+.nav-eco, .nav-hiw { color: #64748b; }
+.nav-links a:hover { color: #000; }
+
+.cta-global {
+    background: #000;
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+}
+
+/* Split Hero Design */
+.split-hero {
+    display: flex;
+    min-height: 90vh;
+    width: 100%;
+}
+
+.hero-half {
+    flex: 1;
+    padding: 80px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Companies Side Styling */
+.companies-bg {
+    background: var(--gray-light);
+    border-right: 1px solid var(--border-line);
+}
+
+.tag-comp {
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--corporate-blue);
+}
+
+.text-comp { color: var(--corporate-blue); }
+
+.btn-comp {
+    background: var(--corporate-dark);
+    color: white;
+}
+
+.btn-comp:hover {
+    background: var(--corporate-blue);
+    transform: translateY(-2px);
+}
+
+/* Teens Side Styling */
+.teens-bg {
+    background: var(--teen-dark);
+    color: white;
+}
+
+.tag-teen {
+    background: rgba(204, 255, 0, 0.15);
+    color: var(--teen-neon);
+}
+
+.text-teen {
+    color: var(--teen-neon);
+    text-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
+}
+
+.btn-teen {
+    background: var(--teen-neon);
+    color: black;
+}
+
+.btn-teen:hover {
+    box-shadow: 0 0 25px rgba(204, 255, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Common Components Inside Split Content */
+.half-content { max-width: 480px; }
+
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.hero-half h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero-half p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    opacity: 0.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+/* Floating Metrics Badges */
+.floating-metric {
+    position: absolute;
+    bottom: 30px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.comp-metric {
+    background: white;
+    color: var(--corporate-dark);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    left: 6%;
+}
+
+.teen-metric {
+    background: #1e293b;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.1);
+    right: 6%;
+}
+
+/* Workflow Section */
+.workflow-section {
+    padding: 90px 6%;
+    background: #ffffff;
+    text-align: center;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.step-card {
+    text-align: left;
+    padding: 20px;
+}
+
+.step-num {
+    font-size: 40px;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--corporate-dark);
+}
+
+.step-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Ecosystem / Feature Section */
+.ecosystem-section {
+    padding: 100px 6%;
+    background: var(--gray-light);
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--corporate-blue), #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.vibe-card {
+    background: white;
+    border: 1px solid var(--border-line);
+    padding: 40px;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+}
+
+.vibe-icons { font-size: 30px; margin-bottom: 20px; }
+.vibe-card h3 { font-size: 22px; margin-bottom: 20px; font-weight: 700; }
+.split-desc { display: flex; flex-direction: column; gap: 15px; }
+
+.desc-c {
+    padding-left: 12px;
+    border-left: 3px solid var(--corporate-blue);
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.desc-t {
+    padding-left: 12px;
+    border-left: 3px solid var(--teen-neon);
+    font-size: 14px;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+/* Unified Multi-Step Portal Container */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 20px;
+}
+
+.auth-box {
+    background: #1e293b;
+    padding: 50px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 750px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.auth-box h2 {
+    color: white;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.portal-options {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.portal-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.portal-btn h3 { color: white; font-size: 20px; margin-bottom: 12px; font-weight: 700; }
+.portal-btn p { color: #94a3b8; font-size: 14px; margin-bottom: 25px; min-height: 42px; line-height: 1.4; }
+
+.portal-action-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.cp-b { background: white; color: black; }
+.tp-b { background: var(--teen-neon); color: black; }
+.portal-btn:hover { transform: translateY(-4px); background: rgba(255,255,255,0.04); }
+
+/* Dynamic Form Interactivity states */
+.hidden-form { display: none; }
+
+.back-selector-btn {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.back-selector-btn:hover { color: white; }
+
+.application-form { margin-top: 20px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; color: #cbd5e1; font-size: 13px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--corporate-blue); }
+
+/* Footer Layout */
+footer {
+    padding: 35px;
+    background: #0f172a;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 968px) {
+    .split-hero { flex-direction: column; }
+    .hero-half { min-height: 50vh; padding: 60px 8%; }
+    .portal-options { flex-direction: column; }
+    .floating-metric { display: none; }
+    .navbar { padding: 18px 4%; }
+    .nav-eco, .nav-hiw { display: none; }
+}

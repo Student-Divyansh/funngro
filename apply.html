@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure registration gateway for companies hiring talent and teens starting their freelancing micro-gigs.">
+    <title>Get Started | Funngro Unified Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #0f172a;">
+
+    <!-- Minimal Back Navigation Header -->
+    <header class="navbar" style="background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: white;">funn<span>gro</span></a></div>
+        <nav class="nav-links">
+            <a href="index.html" style="color: #94a3b8;">&larr; Return to Home</a>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Select Your <span class="gradient-text">Gateway</span></h2>
+            <p style="color: #94a3b8; text-align: center; margin-bottom: 30px;">Choose how you want to interact with the Funngro ecosystem today.</p>
+            
+            <!-- Option Selector Boxes -->
+            <div class="portal-options" id="portalSelection">
+                <div class="portal-btn comp-portal" onclick="showForm('company')">
+                    <h3>I am a Company</h3>
+                    <p>I want to outsource projects & scale operations efficiently.</p>
+                    <button class="portal-action-btn cp-b">Enter Corporate Portal &rarr;</button>
+                </div>
+
+                <div class="portal-btn teen-portal" onclick="showForm('teen')">
+                    <h3>I am a Teen</h3>
+                    <p>I want to complete micro-gigs & earn pocket money.</p>
+                    <button class="portal-action-btn tp-b">Enter Earning Portal &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Form Container (Hidden by default, triggered via JS) -->
+            <div id="dynamicFormWrapper" class="hidden-form">
+                <button class="back-selector-btn" onclick="resetPortalSelection()">&larr; Choose Different Portal</button>
+                <h3 id="formTitle" style="color: white; font-size: 24px; margin: 20px 0 10px 0;"></h3>
+                
+                <form action="#" method="POST" class="application-form">
+                    <div class="form-group">
+                        <label for="entityName" id="labelName">Full Name / Company Name</label>
+                        <input type="text" id="entityName" name="entityName" placeholder="Type here..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entityEmail">Email Address</label>
+                        <input type="email" id="entityEmail" name="entityEmail" placeholder="name@domain.com" required>
+                    </div>
+
+                    <div class="form-group" id="skillGroup">
+                        <label for="skills">Primary Domain Requirement</label>
+                        <select id="skills" name="skills">
+                            <option value="video">Video Editing & Reels</option>
+                            <option value="web">Web Development & UI</option>
+                            <option value="content">Content & Script Writing</option>
+                            <option value="social">Social Media Management</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referenceLink" id="labelLink">Portfolio / Company Website URL</label>
+                        <input type="url" id="referenceLink" name="referenceLink" placeholder="https://example.com">
+                    </div>
+
+                    <button type="submit" class="btn btn-teen submit-btn" id="submitFormBtn" style="width:100%; border:none; border-radius:8px; cursor:pointer;">Complete Onboarding</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Micro Interaction Script for Form Switching -->
+    <script>
+        function showForm(type) {
+            document.getElementById('portalSelection').style.display = 'none';
+            const formWrapper = document.getElementById('dynamicFormWrapper');
+            formWrapper.classList.remove('hidden-form');
+            
+            const title = document.getElementById('formTitle');
+            const labelName = document.getElementById('labelName');
+            const labelLink = document.getElementById('labelLink');
+            const submitBtn = document.getElementById('submitFormBtn');
+
+            if(type === 'company') {
+                title.innerHTML = "Onboard Your <span style='color: #0284c7;'>Company</span> Profile";
+                labelName.innerText = "COMPANY/BRAND NAME";
+                labelLink.innerText = "OFFICIAL WEBSITE LINK";
+                submitBtn.style.background = '#0284c7';
+                submitBtn.style.color = 'white';
+            } else {
+                title.innerHTML = "Create Your <span style='color: #ccff00;'>Hustler</span> Account";
+                labelName.innerText = "YOUR FULL NAME";
+                labelLink.innerText = "PORTFOLIO / GITHUB OR SOCIAL LINK";
+                submitBtn.style.background = '#ccff00';
+                submitBtn.style.color = 'black';
+            }
+        }
+
+        function resetPortalSelection() {
+            document.getElementById('dynamicFormWrapper').classList.add('hidden-form');
+            document.getElementById('portalSelection').style.display = 'flex';
+        }
+
+        // Auto routing helper check if coming from deep links
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const portal = urlParams.get('portal');
+            if(portal === 'company' || portal === 'teen') {
+                showForm(portal);
+            }
+        }
+    </script>
+</body>
+</html>
